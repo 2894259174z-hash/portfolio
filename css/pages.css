@@ -351,6 +351,7 @@ body.p-page{background:var(--bg);color:var(--ink);font-family:var(--ff-sans);ove
   font-size:clamp(19px,2.1vw,28px);line-height:1.48;letter-spacing:-.012em;color:var(--ink-p)}
 .p-close__rule{height:1px;background:var(--line-p);margin:clamp(26px,4vh,42px) 0 0;transform-origin:left center}
 .p-chapter--close .p-sign table{margin-top:0}
+.p-chapter.is-paper.p-chapter--close{padding-bottom:clamp(56px,8vh,110px)}
 .p-chapter--close .p-specs--paper{margin-top:clamp(26px,4vh,40px)}
 .p-specs--paper dd{color:var(--dim-p)}
 
