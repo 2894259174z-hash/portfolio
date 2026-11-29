@@ -72,12 +72,14 @@
         return '<div><b>' + esc(f.k) + '</b><span>' + esc(f.v) + '</span></div>';
       }).join('') + '</div>' +
       (p.heroImg ? '<div class="open__shot"><img src="' + p.heroImg.src + '" alt=""></div>' : '') +
+      '<div class="pgfoot"><span>' + esc(S.name) + ' · 作品集 2026</span><span>' + esc(p.model) + ' · ' + esc(p.caseNo) + '</span></div>' +
     '</section>';
 
-    p.chapters.forEach(function (c) {
+    p.chapters.forEach(function (c, ci) {
       doc += '<section class="pg">' +
         '<div class="runhead"><span>' + esc(p.title) + ' / ' + esc(c.no) + ' ' + esc(c.tag) + '</span><span>' + esc(p.model) + '</span></div>' +
         chapter(c, p) +
+        '<div class="pgfoot"><span>' + esc(S.name) + ' · 作品集 2026</span><span>' + esc(c.no) + ' / ' + (p.chapters.length < 10 ? '0' : '') + p.chapters.length + '</span></div>' +
       '</section>';
     });
   });
