@@ -97,3 +97,4 @@ evt-test
 evt2
 evt3
 autopublish-e2e
+e2e-2
