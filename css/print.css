@@ -1,0 +1,115 @@
+/* 张跃作品集 — 打印 / PDF 版（纸白，A4） */
+@page { size: A4; margin: 0; }
+
+:root{
+  --paper:#f4efe4;
+  --paper-2:#efe8da;
+  --ink:#17150f;
+  --dim:rgba(23,21,15,.74);
+  --mute:rgba(23,21,15,.46);
+  --faint:rgba(23,21,15,.26);
+  --line:rgba(23,21,15,.16);
+  --acc:#b23a2b;
+  --ff-serif:"Songti SC","Source Han Serif SC","Noto Serif SC",SimSun,serif;
+  --ff-sans:"PingFang SC","Hiragino Sans GB","Source Han Sans SC","Microsoft YaHei",sans-serif;
+  --ff-mono:"SF Mono",Menlo,Consolas,"Courier New",monospace;
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{background:var(--paper);color:var(--ink);font-family:var(--ff-sans);
+  -webkit-font-smoothing:antialiased;font-size:10.5pt;line-height:1.75}
+
+.pg{position:relative;padding:20mm 22mm;break-after:page;page-break-after:always;min-height:297mm;
+  display:flex;flex-direction:column}
+.pg:last-child{break-after:auto;page-break-after:auto}
+
+.runhead{display:flex;justify-content:space-between;align-items:baseline;
+  font-family:var(--ff-mono);font-size:7.5pt;letter-spacing:.14em;color:var(--mute);
+  text-transform:uppercase}
+
+/* cover */
+.cover{padding:0}
+.cover__inner{flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:6mm 0 0}
+.cover__top{display:flex;justify-content:space-between;font-family:var(--ff-mono);font-size:7.5pt;
+  letter-spacing:.16em;color:var(--mute)}
+.cover__name{font-size:74pt;line-height:.92;letter-spacing:-.03em;font-weight:600;margin:0}
+.cover__name em{display:block;font-family:var(--ff-serif);font-style:italic;font-weight:400;
+  font-size:19pt;letter-spacing:.02em;color:var(--dim);margin-top:6mm}
+.cover__series{margin:14mm 0 0;font-size:11pt;color:var(--dim);max-width:24ch}
+.cover__list{margin:16mm 0 0;border-top:1px solid var(--line)}
+.cover__list div{display:grid;grid-template-columns:26mm 1fr 30mm;gap:6mm;
+  padding:4.4mm 0;border-bottom:1px solid var(--line);align-items:baseline}
+.cover__list b{font-size:13pt;font-weight:500}
+.cover__list i{font-family:var(--ff-mono);font-style:normal;font-size:7.5pt;
+  letter-spacing:.14em;color:var(--mute)}
+.cover__list span{font-size:8.5pt;color:var(--mute);text-align:right}
+
+/* project opener */
+.open{padding-top:14mm}
+.open__meta{display:flex;gap:6mm;font-family:var(--ff-mono);font-size:7.5pt;letter-spacing:.14em;
+  color:var(--mute);padding-top:8mm}
+.open h1{margin:9mm 0 0;font-size:40pt;line-height:1.05;letter-spacing:-.025em;font-weight:600}
+.open h1 em{display:block;font-family:var(--ff-serif);font-style:italic;font-weight:400;
+  font-size:13pt;letter-spacing:.04em;color:var(--mute);margin-top:3mm}
+.open__sub{margin:7mm 0 0;font-size:12pt;line-height:1.7;max-width:34ch}
+.open__facts{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:10mm 0 0;
+  border-top:1px solid var(--line)}
+.open__facts div{padding:5mm 6mm 0 0;border-right:1px solid var(--line)}
+.open__facts div:last-child{border-right:0}
+.open__facts b{display:block;font-size:15pt;font-weight:500;letter-spacing:-.01em}
+.open__facts span{display:block;margin-top:1.5mm;font-size:8pt;line-height:1.5;color:var(--mute)}
+.open__shot{margin:9mm 0 0}
+.open__shot img{display:block;width:100%;max-height:132mm;object-fit:cover;object-position:center}
+
+/* chapter */
+.ch{display:grid;grid-template-columns:22mm 1fr;gap:8mm;padding:10mm 0 0;break-inside:avoid;page-break-inside:avoid}
+.ch:first-of-type{border-top:0;padding-top:12mm}
+.ch__rail{font-family:var(--ff-mono);font-size:8pt;letter-spacing:.12em;color:var(--mute);
+  display:flex;flex-direction:column;gap:1.6mm}
+.ch__rail b{font-size:10pt;color:var(--acc);font-weight:500}
+.ch h2{margin:0 0 4mm;font-size:17pt;line-height:1.32;letter-spacing:-.01em;font-weight:500;
+  max-width:26ch;text-wrap:balance}
+.ch p{margin:0 0 3mm;font-size:10pt;line-height:1.8;color:var(--dim);max-width:38ch}
+.ch ul{list-style:none;margin:4mm 0 0;padding:0;border-top:1px solid var(--line)}
+.ch li{display:grid;grid-template-columns:30mm 1fr;gap:6mm;padding:2.6mm 0;
+  border-bottom:1px solid var(--line);font-size:9pt;line-height:1.6}
+.ch li b{font-weight:500;color:var(--ink);font-family:var(--ff-mono);font-size:8pt;letter-spacing:.06em}
+.ch li span{color:var(--dim)}
+.ch .tail{margin:3.5mm 0 0;font-size:9.5pt;color:var(--mute)}
+.ch figure{margin:5mm 0 0}
+.ch figure img{display:block;width:100%;max-height:96mm;object-fit:cover}
+.ch figcaption{margin-top:2mm;font-family:var(--ff-mono);font-size:7.5pt;letter-spacing:.08em;color:var(--mute)}
+
+/* closing table */
+.tbl{width:100%;border-collapse:collapse;margin:4mm 0 0;font-size:8.5pt}
+.tbl th,.tbl td{text-align:left;vertical-align:top;padding:2.8mm 4mm 2.8mm 0;
+  border-bottom:1px solid var(--line)}
+.tbl th{font-family:var(--ff-mono);font-size:7.5pt;font-weight:400;letter-spacing:.12em;
+  color:var(--mute);border-bottom:1px solid var(--line)}
+.tbl td{color:var(--dim);line-height:1.6}
+
+.spec{margin:6mm 0 0}
+.spec h3{margin:0 0 2mm;font-family:var(--ff-mono);font-size:7.5pt;font-weight:400;
+  letter-spacing:.14em;color:var(--mute);text-transform:uppercase}
+.spec dl{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:0 8mm}
+.spec div{display:grid;grid-template-columns:26mm 1fr;gap:5mm;padding:2.4mm 0;
+  border-bottom:1px solid var(--line);font-size:8.5pt}
+.spec dt{font-family:var(--ff-mono);font-size:7.5pt;letter-spacing:.08em;color:var(--mute)}
+.spec dd{margin:0;color:var(--dim);line-height:1.55}
+
+/* about */
+.ab h1{margin:14mm 0 0;font-size:30pt;line-height:1.1;letter-spacing:-.02em;font-weight:600}
+.ab h1 em{font-family:var(--ff-serif);font-style:italic;font-weight:400;color:var(--dim)}
+.ab p{margin:6mm 0 0;font-size:10.5pt;line-height:1.85;color:var(--dim);max-width:42ch}
+.ab__grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12mm;margin:9mm 0 0}
+.ab__grid h3{margin:0 0 2mm;font-family:var(--ff-mono);font-size:7.5pt;font-weight:400;
+  letter-spacing:.14em;color:var(--mute)}
+.ab__row{display:grid;grid-template-columns:16mm 1fr;gap:5mm;padding:2.4mm 0;
+  border-bottom:1px solid var(--line);font-size:8.5pt}
+.ab__row b{font-family:var(--ff-mono);font-size:7.5pt;font-weight:400;color:var(--mute);letter-spacing:.08em}
+.ab__row span{color:var(--dim)}
+.ab__foot{margin-top:auto;padding-top:12mm;display:flex;justify-content:space-between;
+  font-family:var(--ff-mono);font-size:7.5pt;letter-spacing:.12em;color:var(--mute)}
+@media print{ .pg{min-height:0} }
