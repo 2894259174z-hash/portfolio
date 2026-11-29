@@ -644,16 +644,18 @@
 
     p.chapters.forEach(function (c) {
       var inner = '';
-      inner += '<h2 class="reveal" style="transition-delay:0s">' + esc(c.title) + '</h2>';
+      var itemsHtml = '';
       if (c.items && c.items.length) {
-        inner += '<ul class="p-items">' + c.items.map(function (it, i) {
+        itemsHtml = '<ul class="p-items">' + c.items.map(function (it, i) {
           return '<li class="reveal" style="transition-delay:' + (0.08 + Math.min(i, 5) * 0.06).toFixed(2) + 's">' +
             '<b>' + esc(it.k) + '</b><span>' + esc(it.v) + '</span></li>';
         }).join('') + '</ul>';
       }
-      inner += (c.body || []).map(function (t) {
+      var bodyHtml = (c.body || []).map(function (t) {
         return '<p class="reveal" style="transition-delay:.08s">' + t + '</p>';
       }).join('');
+      inner += '<h2 class="reveal" style="transition-delay:0s">' + esc(c.title) + '</h2>';
+      inner += c.bodyFirst ? (bodyHtml + itemsHtml) : (itemsHtml + bodyHtml);
       if (c.lines && c.lines.length) {
         inner += '<div class="p-lines">' + c.lines.map(function (t, i) {
           return '<p class="reveal" style="transition-delay:' + (0.26 + i * 0.06).toFixed(2) + 's">' + esc(t) + '</p>';
