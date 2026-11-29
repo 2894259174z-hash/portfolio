@@ -101,4 +101,13 @@
   '</section>';
 
   document.getElementById('doc').innerHTML = doc;
+
+  if (/[?&]measure=1/.test(location.search)) {
+    var out = [];
+    var pgs = document.querySelectorAll('.pg');
+    for (var i = 0; i < pgs.length; i++) {
+      out.push((i + 1) + ':' + Math.round(pgs[i].getBoundingClientRect().height));
+    }
+    document.title = 'H ' + out.join(' ');
+  }
 })();
