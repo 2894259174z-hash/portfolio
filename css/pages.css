@@ -347,7 +347,6 @@ body.p-page{background:var(--bg);color:var(--ink);font-family:var(--ff-sans);ove
 .p-specs--paper dd{color:var(--dim-p)}
 
 /* ---------- v5：收束 + 成果表（不占章节号，刻度轨只到 04） ---------- */
-.p-chapter--close .p-chapter__rail{border-left:0;padding-left:0}
 .p-chapter.is-paper .p-chapter__body > p.p-closing{margin:0;max-width:36ch;
   font-size:clamp(19px,2.1vw,28px);line-height:1.48;letter-spacing:-.012em;color:var(--ink-p)}
 .p-close__rule{height:1px;background:var(--line-p);margin:clamp(26px,4vh,42px) 0 0;transform-origin:left center}

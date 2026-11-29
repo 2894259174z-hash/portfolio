@@ -672,6 +672,10 @@
       }
       if (c.img) inner += frame(c.img);
       if (c.pair) inner += pairBlock(c.pair);
+      if (c.closing) {
+        inner += '<p class="p-closing reveal" style="transition-delay:0s">' + esc(c.closing) + '</p>' +
+          '<div class="p-close__rule reveal" style="transition-delay:.06s"></div>';
+      }
       if (c.sign) {
         inner += '<div class="p-sign reveal" style="transition-delay:.32s"><table>' +
           '<thead><tr>' + c.sign.head.map(function (h) { return '<th>' + esc(h) + '</th>'; }).join('') + '</tr></thead>' +
@@ -685,36 +689,14 @@
         }
         inner = '<div class="p-slot__main">' + inner + '</div><div class="p-sign__slot" aria-hidden="true"></div>';
       }
-      html += '<section class="p-chapter' + (c.paper ? ' is-paper' : '') + '">' +
+      html += '<section class="p-chapter' + (c.paper ? ' is-paper' : '') + (c.closing ? ' p-chapter--close' : '') + '">' +
         '<div class="p-chapter__rail">' + (c.paper ? ruler(c.no, p.chapters.length) : '') +
           '<b>' + esc(c.no) + '</b><span>' + esc(c.tag) + '</span></div>' +
-        '<div class="p-chapter__body' + (c.sign ? ' p-chapter__body--slot' : '') + '">' + inner + '</div>' +
+        '<div class="p-chapter__body' + ((c.sign && !c.closing) ? ' p-chapter__body--slot' : '') + '">' + inner + '</div>' +
       '</section>';
     });
 
-    /* 收束 + 成果表 + 规格表（v5：不再占一个章节号，刻度轨只到 04） */
-    if (p.closing) {
-      var close = '<p class="p-closing reveal" style="transition-delay:0s">' + esc(p.closing) + '</p>';
-      close += '<div class="p-close__rule reveal" style="transition-delay:.08s"></div>';
-      if (p.table) {
-        close += '<div class="p-sign reveal" style="transition-delay:.12s"><table>' +
-          '<thead><tr>' + p.table.head.map(function (h) { return '<th>' + esc(h) + '</th>'; }).join('') + '</tr></thead>' +
-          '<tbody><tr>' + p.table.row.map(function (h) { return '<td>' + esc(h) + '</td>'; }).join('') + '</tr></tbody>' +
-        '</table></div>';
-      }
-      if (p.specs && p.specs.length) {
-        close += '<div class="p-specs p-specs--paper reveal" style="transition-delay:.16s">' +
-          '<h3>规格 / 结构</h3><dl>' +
-          p.specs.map(function (s) { return '<div><dt>' + esc(s.k) + '</dt><dd>' + esc(s.v) + '</dd></div>'; }).join('') +
-          '</dl></div>';
-      }
-      html += '<section class="p-chapter is-paper p-chapter--close">' +
-        '<div class="p-chapter__rail"></div>' +
-        '<div class="p-chapter__body p-chapter__body--slot">' +
-          '<div class="p-slot__main">' + close + '</div><div class="p-sign__slot" aria-hidden="true"></div>' +
-        '</div>' +
-      '</section>';
-    }
+    /* v6：05 总结与结论 作为一个章节渲染，成果表/规格表在 chapter 内 */
 
     var nx = SITE.projects.filter(function (x) { return x.id === p.next; })[0] || SITE.projects[0];
     html += '<a class="p-next" href="work.html?p=' + nx.id + '">' +
