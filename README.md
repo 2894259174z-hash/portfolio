@@ -92,12 +92,3 @@ portfolio/
 - 归巢页 04「三个键，一句话」配晨起插画（图里自带台词，正文不再重复）。
 - 尊重 `prefers-reduced-motion`：关闭裁切、缩放与视差，只留 100ms 透明度。
 
-autopublish test 1
-evt-test
-evt2
-evt3
-autopublish-e2e
-e2e-2
-e2e-3
-e2e-4
-e2e-5
