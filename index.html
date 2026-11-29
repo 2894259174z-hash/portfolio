@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-store">
+<title>张跃 / Zhang Yue — Portfolio</title>
+<meta name="description" content="张跃，工业设计师，上海。工业设计 / 影像 / 手绘。">
+<meta name="theme-color" content="#07070a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="张跃 / Zhang Yue">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="cursor"></div>
+
+<header class="hud">
+  <div class="hud__l">
+    <b>张跃</b><span>Zhang Yue</span><span>上海</span>
+  </div>
+  <div class="hud__r">
+    <span class="rev">REV 30</span>
+    <button id="indexBtn" type="button">作品索引</button>
+  </div>
+</header>
+
+<main class="stage" id="stage">
+  <div class="sheet sheet--dim" id="dim" aria-hidden="true"></div>
+
+  <div class="sheet sheet--lit" id="lit">
+    <div class="wordwrap" id="wordwrap">
+      <h1 class="word" id="word" aria-label="Portfolio">
+        <span aria-hidden="true">P</span><span aria-hidden="true">o</span><span aria-hidden="true">r</span><span aria-hidden="true">t</span><span aria-hidden="true">f</span><span aria-hidden="true">o</span><span aria-hidden="true">l</span><span aria-hidden="true">i</span><span aria-hidden="true">o</span>
+      </h1>
+      <i class="spk spk--1" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M50 0C57 33 67 43 100 50 67 57 57 67 50 100 43 67 33 57 0 50 33 43 43 33 50 0Z" fill="currentColor"/></svg></i>
+      <i class="spk spk--2" aria-hidden="true"><svg viewBox="0 0 100 100"><g stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M50 4v18M50 78v18M4 50h18M78 50h18M18 18l13 13M69 69l13 13M82 18L69 31M31 69L18 82"/></g></svg></i>
+      <i class="spk spk--3" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="5"/></svg></i>
+      <i class="spk spk--4" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M50 8v84M8 50h84" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></svg></i>
+      <i class="spk spk--5" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M50 0C57 33 67 43 100 50 67 57 57 67 50 100 43 67 33 57 0 50 33 43 43 33 50 0Z" fill="currentColor"/></svg></i>
+    </div>
+
+    <div class="side">
+      <p class="role"><i></i>工业设计师 · 剪辑 · 画面</p>
+      <p class="copy">先看见人与物相遇的瞬间，<br><em>再让想法在手里长出轮廓。</em></p>
+    </div>
+  </div>
+
+  <nav class="prod" id="prod" aria-label="作品"></nav>
+
+  <div class="lamp lamp--lag" id="lampLag" aria-hidden="true"></div>
+  <div class="lamp" id="lamp" aria-hidden="true"></div>
+</main>
+
+<div class="p-veil" id="veil"></div>
+
+<p class="hint" id="hint">移动鼠标 / 手指 &nbsp;—&nbsp; <b>用光把字找出来</b></p>
+<div class="meter" id="meter"><span class="meter__bar"><i id="rvBar"></i></span><span id="pct">0%</span></div>
+
+<button class="cta" id="cta" type="button"><span id="ctaText">先找找光</span></button>
+
+<section class="index" id="indexPanel" aria-hidden="true">
+  <button class="index__close" id="indexClose" type="button">关闭 ESC</button>
+  <div class="index__head">
+    <span>Index 2026</span>
+    <span>Selected Works · 03</span>
+  </div>
+  <div class="ix" id="indexList"></div>
+  <div class="index__foot">
+    <span>完整作品集 <a href="works.html">全部项目 →</a></span>
+    <span><a href="about.html">关于 →</a></span>
+    <span>邮件 <a href="mailto:2894259174@qq.com">2894259174@qq.com</a></span>
+    <span><a href="mailto:2894259174z@gmail.com">2894259174z@gmail.com</a></span>
+    <span>© 2026 张跃 · 上海</span>
+  </div>
+</section>
+
+<script src="js/content.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
